@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1-Hour Study Quiz: Health, Environment, Food & Nutrition, Kitchen Tools</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: #f4f6f3; color: #1f2a1f; line-height: 1.5; }
+  header { background: #1e6b3a; color: #fff; padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 1.1rem; margin: 0; }
+  #timer { font-variant-numeric: tabular-nums; font-weight: 700; background: rgba(255,255,255,.15); padding: 4px 10px; border-radius: 6px; }
+  main { max-width: 760px; margin: 0 auto; padding: 18px; }
+  .card { background: #fff; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  h2 { margin-top: 0; font-size: 1.25rem; }
+  .muted { color: #5b665b; font-size: .92rem; }
+  button { font: inherit; cursor: pointer; border: none; border-radius: 8px; padding: 10px 16px; background: #1e6b3a; color: #fff; }
+  button.secondary { background: #e3ebe3; color: #1f2a1f; }
+  button:disabled { opacity: .5; cursor: default; }
+  .modlist button { display: flex; justify-content: space-between; width: 100%; text-align: left; margin-bottom: 8px; background: #fff; color: #1f2a1f; border: 2px solid #d5e0d5; }
+  .modlist button:hover { border-color: #1e6b3a; }
+  .modlist .done { border-color: #1e6b3a; background: #eef6ef; }
+  .learn ul { padding-left: 20px; margin: 6px 0; }
+  .learn li { margin-bottom: 6px; }
+  .learn h3 { font-size: 1rem; margin: 14px 0 4px; color: #1e6b3a; }
+  .tip { background: #fff7df; border-left: 4px solid #e0a800; padding: 8px 12px; border-radius: 6px; margin-top: 12px; font-size: .95rem; }
+  .opt { display: block; width: 100%; text-align: left; margin: 8px 0; background: #fff; color: #1f2a1f; border: 2px solid #d5e0d5; }
+  .opt:hover:not(:disabled) { border-color: #1e6b3a; }
+  .opt.right { border-color: #2e9b4f; background: #e6f6ea; }
+  .opt.wrong { border-color: #c0392b; background: #fbe9e7; }
+  .why { margin-top: 12px; padding: 10px 12px; border-radius: 8px; background: #eef3fb; border-left: 4px solid #3b6fb6; }
+  textarea { width: 100%; min-height: 80px; font: inherit; padding: 8px; border-radius: 8px; border: 2px solid #d5e0d5; }
+  .bar { height: 8px; background: #e3ebe3; border-radius: 4px; overflow: hidden; margin: 8px 0 14px; }
+  .bar > div { height: 100%; background: #1e6b3a; transition: width .3s; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .tag { display: inline-block; font-size: .78rem; padding: 2px 8px; border-radius: 10px; background: #e3ebe3; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Study Quiz: Learn, then Test</h1>
+  <div><span id="timer">60:00</span> <button class="secondary" id="timerBtn" style="padding:4px 10px">Start 1-hr timer</button></div>
+</header>
+<main id="app"></main>
+
+<script>
+/* ---------- CONTENT (taken from the notebook pages) ---------- */
+const MODULES = [
+{
+  id: "firstaid", title: "1. First Aid", mins: 6,
+  learn: `
+    <p><b>First aid</b> is the immediate treatment given to an injured person before competent (qualified) help arrives.</p>
+    <h3>Head, neck or spine injury</h3>
+    <ul>
+      <li>Keep the person <b>still</b>: lying down with head and shoulders slightly raised.</li>
+      <li><b>Stabilise</b> the head and neck: place heavy objects on both sides of the head.</li>
+      <li>Keep the head <b>in line with the spine</b>, and stop any movement.</li>
+      <li>Stop bleeding by pressing a clean cloth firmly on the wound, <b>unless you suspect a skull fracture</b>.</li>
+    </ul>
+    <h3>Choking</h3>
+    <ul><li>Lean the person forward slightly and stand beside or behind them.</li><li>Encourage the person to <b>cough</b>.</li></ul>
+    <h3>Chemical burns</h3>
+    <ul>
+      <li>Rinse a chemical out of the eye with running water for <b>at least 20 minutes</b>, then find out what the chemical was and tell the health workers.</li>
+      <li><b>Prevention:</b> keep chemicals out of reach of children; wear protective clothes when handling them; store them properly; keep them in their original containers; keep them away from food and drinks.</li>
+    </ul>
+    <h3>Sprain</h3>
+    <ul><li>A sprain is the <b>stretching or tearing of a ligament</b> at a joint.</li></ul>
+    <div class="tip">Remember: <b>still, stabilise, straight, stop bleeding.</b> For a spine injury, keep the person from moving.</div>`,
+  qs: [
+    { q: "What is first aid?", o: ["Treatment given only by a doctor in hospital", "The immediate treatment given to an injured person before competent help arrives", "Medicine bought from a pharmacy", "Treatment given a day after the injury"], a: 1, why: "The key word is <b>immediate</b>. First aid is what you do before qualified help arrives." },
+    { q: "Someone may have a neck injury. What should you do first?", o: ["Help them walk to a car", "Keep them still and keep the head in line with the spine", "Give them water to drink", "Shake them to keep them awake"], a: 1, why: "Moving a person with a spine injury can make it worse, so you keep the head, neck and spine still and in line." },
+    { q: "How can you stabilise the head of a person with a head injury?", o: ["Put a pillow under the neck and tilt the head back", "Place heavy objects on both sides of the head", "Turn the head to one side", "Sit the person upright"], a: 1, why: "Objects on both sides of the head stop it from rolling, so the neck does not move." },
+    { q: "When should you NOT press firmly on a bleeding head wound?", o: ["When the cloth is clean", "When you suspect a skull fracture", "When the person is awake", "When the bleeding is heavy"], a: 1, why: "Pressing on a broken skull could push bone inward. Your notes say: press firmly <b>unless you suspect a skull fracture</b>." },
+    { q: "A person is choking. What do your notes say to do?", o: ["Make them lie flat on their back", "Give them water", "Lean them forward slightly and encourage them to cough", "Tell them to stay quiet"], a: 2, why: "Leaning forward and coughing helps push the object out." },
+    { q: "A chemical gets into someone's eye. For how long should you rinse it?", o: ["About 1 minute", "At least 20 minutes", "Until it stops stinging", "No rinsing; just cover it"], a: 1, why: "Rinse continuously for <b>at least 20 minutes</b> to wash all of the chemical away." },
+    { q: "Which of these does NOT help prevent chemical burns?", o: ["Keeping chemicals out of reach of children", "Storing chemicals in empty drink bottles", "Wearing protective clothes", "Keeping chemicals in their original containers"], a: 1, why: "Chemicals in drink bottles get swallowed by mistake. Keep them in their <b>original</b> containers, away from food and drink." },
+    { q: "What is a sprain?", o: ["A broken bone", "Stretching or tearing of a ligament at a joint", "A burn on the skin", "A blocked airway"], a: 1, why: "A sprain is damage to a <b>ligament</b> (the tissue that joins bone to bone at a joint)." },
+    { type: "recall", q: "Without looking: list the 4 steps for a head/spine injury.", ans: "1) Keep the person still (head and shoulders slightly raised). 2) Stabilise the head and neck with heavy objects on both sides. 3) Keep the head in line with the spine. 4) Stop bleeding with a clean cloth, unless you suspect a skull fracture." }
+  ]
+},
+{
+  id: "forest", title: "2. Deforestation & Desertification", mins: 7,
+  learn: `
+    <h3>Effects of deforestation (cutting down forests)</h3>
+    <ul>
+      <li>Loss of habitat (homes of animals)</li>
+      <li>Destruction of soil fertility</li>
+      <li>Loss of livestock (animals)</li>
+      <li>Acid rain</li>
+      <li>Climate change: changes in rainfall patterns</li>
+      <li>Destruction of farmland</li>
+      <li>Global warming</li>
+      <li>Flooding, because the soil can hold less water</li>
+    </ul>
+    <h3>Effects on local people and their livelihoods</h3>
+    <ul><li><b>Famine.</b> People in rural areas depend on the forest for fuel for cooking, for food, and for income (selling wood, hunting). Deforestation destroys the resources that keep these communities alive.</li></ul>
+    <h3>Causes of desertification (land turning to desert)</h3>
+    <ul>
+      <li>Overgrazing</li>
+      <li>Too much fertiliser and weedicide</li>
+      <li>Poor farming practices (e.g. slash and burn)</li>
+      <li>Climate change</li>
+      <li>Drawing too much ground water</li>
+    </ul>
+    <h3>Effects of desertification</h3>
+    <ul>
+      <li>Spread of infection as people migrate</li>
+      <li>Respiratory (breathing) diseases from dust</li>
+      <li>Loss of soil fertility</li>
+      <li>Famine from food scarcity</li>
+    </ul>
+    <h3>Prevention</h3>
+    <ul><li>Policies on how farmers farm (and planting trees).</li></ul>
+    <div class="tip">Link the ideas: <b>no trees → soil can't hold water → floods</b>; <b>no trees → less CO₂ absorbed → global warming</b>.</div>`,
+  qs: [
+    { q: "Why does deforestation cause flooding?", o: ["Trees produce rain", "The soil can hold less water once the trees are gone", "Rivers get wider", "Animals dig holes"], a: 1, why: "Tree roots and leaf litter help soil hold water. Without them, rainwater runs off and floods the land." },
+    { q: "Which of these is an effect of deforestation on wildlife?", o: ["More food for animals", "Loss of habitat", "Cleaner rivers", "More rainfall"], a: 1, why: "Forests are home to many animals, so cutting them down destroys their <b>habitat</b>." },
+    { q: "How does deforestation lead to famine for rural people?", o: ["It makes markets close", "They depend on the forest for fuel, food and income", "It makes them move to the city for school", "It doesn't. It only affects animals"], a: 1, why: "Rural communities use the forest for firewood, food and income (selling wood, hunting). Lose the forest and you lose all three." },
+    { q: "Which of these is a CAUSE of desertification?", o: ["Planting trees", "Overgrazing", "Crop rotation", "Building dams"], a: 1, why: "Overgrazing strips the ground of plants, so the soil dries out and blows away." },
+    { q: "Why does desertification cause respiratory diseases?", o: ["There is more dust in the air", "People eat less meat", "The water is too cold", "There are more mosquitoes"], a: 0, why: "Dry, bare land produces dust, which people breathe in." },
+    { q: "Why can desertification spread infection?", o: ["Desert sand carries germs", "People migrate, carrying diseases to new places", "Sunlight makes germs grow", "Animals bite people"], a: 1, why: "When land fails, people <b>migrate</b> and crowd into new areas, which spreads infection." },
+    { q: "Which is a way to prevent desertification?", o: ["Policies that control how farmers farm", "More overgrazing", "Using more weedicide", "Drawing more ground water"], a: 0, why: "Your notes give <b>a policy on how farmers farm</b>. The other three options are causes." },
+    { type: "recall", q: "Name at least 5 effects of deforestation.", ans: "Loss of habitat; destruction of soil fertility; loss of livestock; acid rain; change in rainfall patterns; destruction of farmland; global warming; flooding (soil holds less water)." }
+  ]
+},
+{
+  id: "waste", title: "3. Waste Management", mins: 10,
+  learn: `
+    <h3>Types of waste</h3>
+    <ul><li>Liquid waste, solid waste and hazardous waste.</li><li>Waste can come from homes and towns (municipal), farms (agricultural) and factories (industrial).</li></ul>
+    <h3>Disposal of human excreta (faeces and urine)</h3>
+    <ul>
+      <li>Water closets, pit latrines and buckets should be <b>covered all the time</b>.</li>
+      <li>Sawdust, wood ash or disinfectants should be put in them from time to time to <b>reduce odour</b>.</li>
+      <li>A pit latrine should be <b>deep</b> and built <b>away from a source of water</b>.</li>
+    </ul>
+    <h3>Solid waste</h3>
+    <ul>
+      <li><b>Garbage</b>: mostly decomposable food waste.</li>
+      <li><b>Rubbish</b>: mostly materials such as glass, paper, cloth or wood.</li>
+      <li><b>Trash</b>: bulky items such as old refrigerators, tree stumps, and construction and demolition waste.</li>
+    </ul>
+    <h3>Ways to dispose of solid waste</h3>
+    <ul>
+      <li><b>Incineration</b>: burning waste at high temperature.</li>
+      <li><b>Recycling</b>: e.g. metals, paper, glass and some types of plastic can be recycled.</li>
+      <li><b>Electronic waste</b>: needs special disposal because it contains deadly chemicals such as <b>lead, cadmium, beryllium and mercury</b>.</li>
+    </ul>
+    <h3>Processing steps</h3>
+    <ul>
+      <li><b>Decomposing</b>: micro-organisms (mainly bacteria and fungi) break waste down into simpler substances.</li>
+      <li><b>Sorting</b>: separating and storing the individual kinds of waste material.</li>
+      <li><b>Shredding</b>: breaking waste into smaller parts.</li>
+      <li><b>Digestion</b>: a natural biological process that breaks down waste <b>without oxygen</b>.</li>
+    </ul>
+    <h3>Landfill: a deep hole or pit filled with solid waste</h3>
+    <ul>
+      <li><b>Area method</b>: used where there are natural depressions such as <b>quarries and valleys</b>. Waste is put in, compacted, and covered with a layer of earth, until the depression is filled.</li>
+      <li><b>Trench method</b>: used on <b>flat land</b> where digging is easy and the <b>ground water table is low</b>. The trench is often <b>2 m deep and 2–5 m wide</b>.</li>
+      <li><b>Controlling by-products</b>: limit the by-products we use, and mostly use decomposable ones.</li>
+    </ul>
+    <div class="tip">Garbage = <b>G</b>rub (food). Rubbish = <b>R</b>aw materials (glass, paper, cloth). Trash = <b>T</b>oo big (fridges, stumps).</div>`,
+  qs: [
+    { q: "Why should a pit latrine be built away from a source of water?", o: ["So it is easier to reach", "To stop it contaminating the water", "Because water makes it smell less", "So it fills up faster"], a: 1, why: "Germs from excreta can seep through the ground into wells and streams, so keep the latrine away from them." },
+    { q: "Why are sawdust, wood ash or disinfectants added to latrines?", o: ["To make them fill faster", "To reduce odour", "To feed the bacteria", "To make them deeper"], a: 1, why: "They help reduce the <b>odour</b> (bad smell)." },
+    { q: "Food peels and leftover food are best described as…", o: ["Rubbish", "Trash", "Garbage", "Hazardous waste"], a: 2, why: "<b>Garbage</b> is mostly decomposable food waste." },
+    { q: "Broken glass, old paper and cloth are best described as…", o: ["Garbage", "Rubbish", "Trash", "Excreta"], a: 1, why: "<b>Rubbish</b> is mostly materials like glass, paper, cloth or wood." },
+    { q: "An old refrigerator and a tree stump are examples of…", o: ["Trash", "Garbage", "Liquid waste", "Compost"], a: 0, why: "<b>Trash</b> is bulky waste, such as old fridges, tree stumps and building debris." },
+    { q: "Why does electronic waste need special disposal?", o: ["It is too heavy", "It contains deadly chemicals such as lead, cadmium and mercury", "It smells bad", "It decomposes too fast"], a: 1, why: "E-waste contains toxic metals: lead, cadmium, beryllium and mercury." },
+    { q: "Which organisms decompose waste?", o: ["Insects and worms only", "Mainly bacteria and fungi", "Plants", "Birds"], a: 1, why: "Your notes say micro-organisms, generally <b>bacteria and fungi</b>." },
+    { q: "Breaking waste into smaller parts is called…", o: ["Sorting", "Shredding", "Digestion", "Incineration"], a: 1, why: "<b>Shredding</b> = breaking into smaller parts. Sorting = separating the different kinds." },
+    { q: "Digestion (processing) breaks waste down…", o: ["With fire", "In the absence of oxygen", "Using magnets", "By freezing"], a: 1, why: "Digestion is a biological process that works <b>without oxygen</b>." },
+    { q: "Which landfill method uses natural depressions such as quarries and valleys?", o: ["Trench method", "Area method", "Incineration", "Shredding"], a: 1, why: "The <b>area method</b> fills an existing hollow area." },
+    { q: "The trench method is best for…", o: ["Hilly land with a high water table", "Flat land where the ground water table is low", "Riverbanks", "Swamps"], a: 1, why: "You dig on <b>flat land</b>. A <b>low water table</b> means the waste won't touch the ground water." },
+    { q: "How big is a landfill trench, according to your notes?", o: ["10 m deep, 1 m wide", "About 2 m deep and 2–5 m wide", "50 cm deep", "20 m deep, 20 m wide"], a: 1, why: "Remember <b>2 deep, 2–5 wide</b> (metres)." },
+    { type: "recall", q: "Explain the difference between garbage, rubbish and trash, with one example of each.", ans: "Garbage = decomposable food waste (e.g. food peels). Rubbish = materials like glass, paper, cloth, wood (e.g. old newspaper). Trash = bulky items (e.g. old refrigerator, tree stump, building debris)." }
+  ]
+},
+{
+  id: "hygiene", title: "4. Food Hygiene & Food Groups", mins: 8,
+  learn: `
+    <p><b>Food hygiene</b> is the conditions and measures needed to make sure food is safe, from production to consumption.</p>
+    <h3>Food hygiene measures</h3>
+    <ul>
+      <li>Prevent contaminating food and spreading germs from people and pets.</li>
+      <li>Reheat cooked food well before eating it.</li>
+      <li>Cook food in a clean and hygienic area.</li>
+      <li>Use only wholesome (good, fresh) food.</li>
+      <li>Cook and cover food.</li>
+    </ul>
+    <p><b>Food</b> is anything, solid or liquid, which when eaten provides materials the body needs to function.</p>
+    <h3>Six food groups by SOURCE</h3>
+    <ul>
+      <li><b>1. Animal foods and products</b>: egg, milk, cheese, meat, fish</li>
+      <li><b>2. Starchy roots and plantain</b>: cassava, plantain, cocoyam</li>
+      <li><b>3. Fats and oils</b>: margarine, lard (from meat), butter</li>
+      <li><b>4. Cereals and grains</b>: rice, millet, sorghum</li>
+      <li><b>5. Fruits and vegetables</b>: apple, orange, onion, tomato</li>
+      <li><b>6. Legumes and oily seeds</b>: beans, cowpeas, soya beans, melon seed, tiger nut</li>
+    </ul>
+    <h3>Three groups by FUNCTION</h3>
+    <ul>
+      <li><b>Body-building foods</b> (protein): for growth and repair. e.g. egg, meat, fish, groundnut, peas, beans</li>
+      <li><b>Energy-giving foods</b> (carbohydrates, fats): e.g. cereals and grains, roots and tubers, sugarcane, oils and fats</li>
+      <li><b>Protective foods</b> (vitamins and minerals): fruits and vegetables</li>
+    </ul>
+    <div class="tip">Watch the question wording: "by <b>source</b>" means 6 groups, "by <b>function</b>" means 3 groups.</div>`,
+  qs: [
+    { q: "Food hygiene is…", o: ["Eating only expensive food", "The conditions and measures needed to make sure food is safe", "Cooking food quickly", "Eating three times a day"], a: 1, why: "Hygiene is about <b>safety</b>: keeping food free of germs from production to eating." },
+    { q: "Which is a good food hygiene practice?", o: ["Letting pets lick the plates", "Reheating cooked food well before eating", "Leaving food uncovered", "Cooking near a rubbish bin"], a: 1, why: "Reheating well kills germs that grew while the food was standing." },
+    { q: "How many food groups are there based on SOURCE?", o: ["3", "4", "6", "8"], a: 2, why: "There are <b>6</b> by source. There are 3 by function." },
+    { q: "Cassava, plantain and cocoyam belong to which group?", o: ["Cereals and grains", "Starchy roots and plantain", "Legumes", "Fruits and vegetables"], a: 1, why: "These are <b>starchy roots and plantain</b>." },
+    { q: "Rice, millet and sorghum belong to…", o: ["Cereals and grains", "Starchy roots", "Fats and oils", "Animal products"], a: 0, why: "They are grains, so they go in <b>cereals and grains</b>." },
+    { q: "Beans, cowpeas, soya beans and melon seed belong to…", o: ["Fruits and vegetables", "Legumes and oily seeds", "Cereals", "Fats and oils"], a: 1, why: "<b>Legumes and oily seeds</b>, which are also good plant sources of protein." },
+    { q: "Lard comes from…", o: ["Groundnuts", "Meat (animal fat)", "Palm fruit", "Milk only"], a: 1, why: "Lard is fat from meat, in the <b>fats and oils</b> group." },
+    { q: "Egg, meat, fish and beans are mainly…", o: ["Energy-giving foods", "Body-building foods", "Protective foods", "Roughage"], a: 1, why: "They are rich in <b>protein</b>, which builds and repairs the body." },
+    { q: "Fruits and vegetables are mainly…", o: ["Body-building foods", "Energy-giving foods", "Protective foods", "Fats"], a: 2, why: "They provide vitamins and minerals, which <b>protect</b> the body from disease." },
+    { type: "recall", q: "Name the 6 food groups by source, with 2 examples each.", ans: "Animal foods & products (egg, fish); starchy roots & plantain (cassava, cocoyam); fats & oils (butter, margarine); cereals & grains (rice, millet); fruits & vegetables (orange, tomato); legumes & oily seeds (beans, soya beans)." }
+  ]
+},
+{
+  id: "nutrients", title: "5. Nutrients: Protein, Fats, Vitamins", mins: 12,
+  learn: `
+    <p><b>Nutrients</b> are the chemical substances found in food that support the body.</p>
+    <p><b>Food substances:</b> protein, carbohydrate, fats and oils, vitamins, mineral elements, water.</p>
+    <h3>Protein</h3>
+    <ul>
+      <li>Made up of chemical compounds called <b>amino acids</b>.</li>
+      <li><b>Animal protein = first-class protein</b>: contains <b>all</b> the essential amino acids the body needs (fish, milk, meat, egg).</li>
+      <li><b>Plant protein = second-class protein</b>: <b>lacks some</b> essential amino acids (beans, peas, soya beans).</li>
+      <li>Functions: growth, body building, repair of worn-out tissues.</li>
+      <li>Deficiency: <b>kwashiorkor</b>. Signs: protruding belly, poor growth, swollen parts of the body, reddish hair.</li>
+    </ul>
+    <h3>Fats and oils</h3>
+    <ul><li>Give energy and heat, and give flavour (palatability) to the diet.</li><li>They stay long in the stomach, so you don't get hungry quickly.</li><li>Too little can make you thin; <b>too much causes obesity</b>.</li></ul>
+    <h3>Vitamins: two groups</h3>
+    <ul>
+      <li><b>Water-soluble</b> vitamins dissolve in water, not in fats: <b>B and C</b>.</li>
+      <li><b>Fat-soluble</b> vitamins dissolve in fats and oils, not in water: <b>A, D, E, K</b>.</li>
+      <li>Functions: protect the body against disease and infection, promote healthy growth, regulate body processes.</li>
+    </ul>
+    <h3>Vitamin table</h3>
+    <ul>
+      <li><b>A (retinol)</b>: carrot, mango, egg, butter, milk, spinach, kontomire, liver, palm fruit. Good eyesight, healthy skin, growth. Deficiency: <b>night blindness</b>, retarded growth.</li>
+      <li><b>B1 (thiamine)</b>: whole grains, cereals, legumes, pork. Keeps nerves healthy, releases energy from carbohydrates. Deficiency: <b>beriberi</b>, lack of concentration.</li>
+      <li><b>B2 (riboflavin)</b>: yeast, yoghurt, milk, cheese, grains. Growth in children, healthy skin. Deficiency: skin problems (sores at the mouth).</li>
+      <li><b>B3 (niacin)</b>: seafood, eggs. Helps appetite, helps release energy from food. Deficiency: <b>pellagra</b> (skin disease, diarrhoea, dementia).</li>
+      <li><b>C (ascorbic acid)</b>: orange, lemon, lime, guava, pawpaw. Healing of wounds, healthy gums. Deficiency: <b>scurvy</b> (bleeding gums).</li>
+    </ul>
+    <div class="tip">Fat-soluble vitamins: "<b>A D</b>og <b>E</b>ats <b>K</b>enkey" = A, D, E, K. Everything else you learned (B, C) is water-soluble.</div>`,
+  qs: [
+    { q: "Protein is made up of…", o: ["Glucose", "Amino acids", "Fatty acids only", "Minerals"], a: 1, why: "Amino acids are the building blocks of protein." },
+    { q: "Why is animal protein called 'first-class protein'?", o: ["It is more expensive", "It contains all the essential amino acids", "It tastes better", "It has no fat"], a: 1, why: "It has <b>all</b> the essential amino acids. Plant (second-class) protein lacks some." },
+    { q: "Which is a second-class protein?", o: ["Fish", "Milk", "Beans", "Egg"], a: 2, why: "Beans are plant protein, so they are <b>second-class</b>." },
+    { q: "A child has a protruding belly, poor growth and swelling. Which deficiency disease is this?", o: ["Scurvy", "Kwashiorkor", "Goitre", "Beriberi"], a: 1, why: "These are the signs of <b>kwashiorkor</b> (protein deficiency)." },
+    { q: "Eating too much fat and oil can cause…", o: ["Night blindness", "Obesity", "Scurvy", "Goitre"], a: 1, why: "Extra fat is stored in the body, which leads to <b>obesity</b>." },
+    { q: "Which group of vitamins is FAT-soluble?", o: ["B and C", "A, D, E, K", "B1, B2, B3", "C only"], a: 1, why: "<b>A, D, E, K</b> dissolve in fat. B and C dissolve in water." },
+    { q: "Vitamin C is…", o: ["Fat-soluble", "Water-soluble", "A mineral", "A protein"], a: 1, why: "B and C are <b>water-soluble</b>." },
+    { q: "Lack of vitamin A causes…", o: ["Night blindness", "Beriberi", "Pellagra", "Scurvy"], a: 0, why: "Vitamin A protects the eyes, so lacking it causes <b>night blindness</b>." },
+    { q: "Which is a good source of vitamin A?", o: ["Carrot", "Rice", "Salt", "Sugar"], a: 0, why: "Carrot, mango, palm fruit, kontomire, liver, egg and milk are all sources of vitamin A." },
+    { q: "Beriberi is caused by lack of…", o: ["Vitamin B1 (thiamine)", "Vitamin C", "Vitamin A", "Iodine"], a: 0, why: "Thiamine (B1) keeps the nerves healthy, and lacking it causes <b>beriberi</b>." },
+    { q: "Pellagra is linked to lack of…", o: ["Vitamin B3 (niacin)", "Vitamin B2", "Protein", "Water"], a: 0, why: "Niacin (B3) deficiency causes <b>pellagra</b>: skin disease, diarrhoea and dementia." },
+    { q: "Bleeding gums and slow-healing wounds suggest lack of…", o: ["Vitamin C", "Vitamin A", "Fats", "Sodium"], a: 0, why: "Vitamin C keeps gums healthy and heals wounds. Lacking it causes <b>scurvy</b>." },
+    { q: "Which vitamin does NOT match its name?", o: ["B1 = thiamine", "B2 = riboflavin", "B3 = niacin", "A = ascorbic acid"], a: 3, why: "Vitamin A is <b>retinol</b>. Ascorbic acid is vitamin <b>C</b>." },
+    { type: "recall", q: "For vitamins A, B1, B3 and C, write the deficiency disease of each.", ans: "A → night blindness (and retarded growth). B1 → beriberi. B3 → pellagra. C → scurvy." }
+  ]
+},
+{
+  id: "minerals", title: "6. Minerals & Water", mins: 7,
+  learn: `
+    <p><b>Mineral elements</b> are inorganic substances the body needs in small quantities. They help the body function properly, help nerves and muscles work, and maintain the balance of body fluids.</p>
+    <h3>Key minerals</h3>
+    <ul>
+      <li><b>Iodine</b>: sea fish, iodated salt. Helps the <b>thyroid gland</b> work well. Deficiency: <b>goitre</b> (swollen neck).</li>
+      <li><b>Sodium</b>: fish, salted meat, table salt, cheese. Helps nerves and muscles work and keeps the balance of body fluids. Deficiency: muscle cramps.</li>
+      <li><b>Phosphorus</b>: helps build strong bones and teeth. The <b>kidneys</b> regulate the amount of phosphorus in the blood.</li>
+    </ul>
+    <h3>Water</h3>
+    <ul>
+      <li>The major part of living things: about <b>two-thirds</b> of the human body is water.</li>
+      <li>Health experts recommend drinking about <b>8 cups</b> of water a day.</li>
+      <li><b>Sources:</b> eating fruits and vegetables, drinking water, and drinks such as tea and soups.</li>
+      <li><b>Functions:</b> hydrates the body; helps remove waste; quenches thirst; helps regulate body temperature; helps digestion, absorption and assimilation of food.</li>
+      <li><b>Deficiency:</b> lack of water causes <b>dehydration</b>. Signs: sudden loss of weight, little yellowish urine, sunken eyes, wrinkled skin.</li>
+    </ul>
+    <div class="tip">Dehydration signs: think of a <b>dried-up fruit</b>. It is lighter, wrinkled and sunken.</div>`,
+  qs: [
+    { q: "Lack of iodine causes…", o: ["Goitre", "Scurvy", "Rickets", "Night blindness"], a: 0, why: "Iodine is needed by the thyroid gland. Lacking it makes the thyroid swell, which is <b>goitre</b>." },
+    { q: "Which is a good source of iodine?", o: ["Sea fish and iodated salt", "Rice", "Cassava", "Sugar"], a: 0, why: "Seafood and iodated salt provide iodine." },
+    { q: "Which mineral helps the thyroid gland work well?", o: ["Sodium", "Iodine", "Phosphorus", "Iron"], a: 1, why: "<b>Iodine</b>, the thyroid mineral." },
+    { q: "Which organ regulates the amount of phosphorus in the blood?", o: ["Heart", "Lungs", "Kidneys", "Liver"], a: 2, why: "Your notes say the <b>kidneys</b> regulate phosphorus." },
+    { q: "About how much of the human body is water?", o: ["One-tenth", "One-half", "Two-thirds", "All of it"], a: 2, why: "About <b>two-thirds</b>." },
+    { q: "How many cups of water a day do health experts recommend?", o: ["2", "4", "8", "15"], a: 2, why: "About <b>8 cups</b>." },
+    { q: "Which is NOT a function of water in the body?", o: ["Regulating body temperature", "Removing waste", "Building strong bones", "Helping digestion"], a: 2, why: "Strong bones come from minerals such as <b>phosphorus</b> (and calcium), not water." },
+    { q: "Which is a sign of dehydration?", o: ["Plenty of clear urine", "Sunken eyes and wrinkled skin", "Weight gain", "Swollen neck"], a: 1, why: "Signs: sudden weight loss, little yellowish urine, <b>sunken eyes, wrinkled skin</b>." },
+    { type: "recall", q: "List 4 signs of dehydration and 3 functions of water.", ans: "Signs: sudden weight loss, little yellowish urine, sunken eyes, wrinkled skin. Functions: hydrates the body, removes waste, quenches thirst, regulates body temperature, helps digestion/absorption." }
+  ]
+},
+{
+  id: "kitchen", title: "7. Kitchen Measuring Tools", mins: 10,
+  learn: `
+    <p>Measuring tools are used to take measurements in the kitchen so you get the right blend of ingredients and a dish turns out well.</p>
+    <h3>The tools</h3>
+    <ul>
+      <li><b>Dry measuring cups</b>: for dry ingredients like flour, spices, salt and sugar. Made of plastic or stainless steel. Sizes: ¼ cup, ⅓ cup, ½ cup, 1 cup. Clean after use and dry with a towel.</li>
+      <li><b>Liquid measuring cups</b>: dry and liquid ingredients measure differently, so liquids need their own cups. They come in glass, plastic or metal, and each has advantages and disadvantages.</li>
+      <li><b>Plastic measuring tools</b>: light in weight, but unlike glass they can stain and pick up odours.</li>
+      <li><b>Mixing bowls</b>: among the most common kitchen tools. Made of glass, wood or stainless steel. Used to mix ingredients to an even consistency.</li>
+      <li><b>Digital scale</b>: measures the <b>weight</b> of ingredients on an electronic display. Measuring by weight is <b>more accurate</b> than measuring by volume.</li>
+      <li><b>Hanging measuring scale</b>: an old-style scale with a <b>hook</b> at the bottom, used to weigh heavy items such as meat.</li>
+      <li><b>Instant-read thermometer</b>: gives a temperature reading in an instant. Used to check the temperature of solids (e.g. roasted chicken) or liquids (soup, stock).</li>
+      <li><b>Oven thermometer</b>: checks the temperature of an oven and helps keep it <b>constant</b> throughout cooking. Some are made for grills (grill thermometers); some are digital with a wireless remote.</li>
+      <li><b>Kitchen timer</b>: keeps you from being distracted while preparing food, so food doesn't burn or overcook. It can be set from minutes to hours and buzzes at the set time. e.g. chicken in the oven for one hour: it buzzes after 60 minutes.</li>
+    </ul>
+    <h3>Care of measuring tools</h3>
+    <ul>
+      <li>Always wipe the tools <b>and</b> the work area.</li>
+      <li>Keep measuring tools <b>separate</b> from other tools to protect them.</li>
+      <li>Always use your tools for their <b>intended purpose</b>.</li>
+      <li>Keep them at room temperature.</li>
+      <li>Clean your tools after use.</li>
+    </ul>`,
+  qs: [
+    { q: "Which tool would you use to measure flour?", o: ["Liquid measuring cup", "Dry measuring cup", "Oven thermometer", "Kitchen timer"], a: 1, why: "Flour, spices, salt and sugar are dry ingredients, so use <b>dry measuring cups</b>." },
+    { q: "Which is NOT a common dry measuring cup size?", o: ["¼ cup", "½ cup", "1 cup", "7 cups"], a: 3, why: "Common sizes are ¼, ⅓, ½ and 1 cup." },
+    { q: "Why do liquids need separate measuring cups?", o: ["Liquids are heavier", "Dry and liquid ingredients are measured differently", "To keep the kitchen tidy", "Liquids are hot"], a: 1, why: "Your notes: there is a difference in measurement between liquid and solid ingredients." },
+    { q: "What is a disadvantage of plastic measuring tools?", o: ["They are very heavy", "They can stain and pick up odours", "They break easily like glass", "They rust"], a: 1, why: "Plastic is light, but unlike glass it can <b>stain and absorb odours</b>." },
+    { q: "Why is a digital scale more accurate than measuring cups?", o: ["It measures by weight, not volume", "It is more expensive", "It uses batteries", "It is made of glass"], a: 0, why: "<b>Weight</b> is more accurate than volume, because how tightly you pack a cup changes the volume measure." },
+    { q: "Which tool has a hook and is used for heavy items like meat?", o: ["Digital scale", "Hanging measuring scale", "Mixing bowl", "Dry cup"], a: 1, why: "The <b>hanging scale</b> has a hook at the bottom." },
+    { q: "You want to check whether soup is hot enough RIGHT NOW. Which tool?", o: ["Oven thermometer", "Instant-read thermometer", "Kitchen timer", "Hanging scale"], a: 1, why: "An <b>instant-read thermometer</b> gives a reading of food straight away. An oven thermometer measures the oven." },
+    { q: "What is an oven thermometer for?", o: ["Weighing meat", "Making sure the oven temperature stays constant", "Timing the cooking", "Mixing ingredients"], a: 1, why: "It checks the oven and helps keep the temperature <b>constant</b>." },
+    { q: "What is the main purpose of a kitchen timer?", o: ["To measure weight", "To stop food from burning or overcooking", "To measure temperature", "To mix food"], a: 1, why: "It buzzes at the set time so you don't forget the food." },
+    { q: "Which is a correct way to care for measuring tools?", o: ["Use them for any job", "Keep them separate from other tools and clean them after use", "Store them near the fire", "Never wipe the work area"], a: 1, why: "Wipe tools and the work area, keep them separate, use them only for their purpose, keep them at room temperature, and clean after use." },
+    { type: "recall", q: "Name 6 kitchen measuring tools and say what each is used for.", ans: "Dry measuring cups (dry ingredients); liquid measuring cups (liquids); mixing bowls (mixing to an even consistency); digital scale (weight, accurate); hanging scale (heavy items, has a hook); instant-read thermometer (food temperature); oven thermometer (keeps oven temperature constant); kitchen timer (stops burning/overcooking)." }
+  ]
+}
+];
+
+/* ---------- STATE ---------- */
+const KEY = "studyQuizProgress_v1";
+let state = JSON.parse(localStorage.getItem(KEY) || "{}");
+state.done = state.done || {};      // moduleId -> {score,total}
+state.missed = state.missed || [];  // [modIdx, qIdx]
+const save = () => localStorage.setItem(KEY, JSON.stringify(state));
+const app = document.getElementById("app");
+
+/* ---------- TIMER ---------- */
+let remaining = 3600, tick = null;
+const tEl = document.getElementById("timer"), tBtn = document.getElementById("timerBtn");
+function showTime() { const m = Math.floor(remaining/60), s = remaining%60; tEl.textContent = `${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`; }
+tBtn.onclick = () => {
+  if (tick) { clearInterval(tick); tick = null; tBtn.textContent = "Resume"; return; }
+  tBtn.textContent = "Pause";
+  tick = setInterval(() => { if (remaining > 0) { remaining--; showTime(); } else { clearInterval(tick); tick = null; tEl.textContent = "Time's up!"; } }, 1000);
+};
+
+/* ---------- VIEWS ---------- */
+function home() {
+  const totalMins = MODULES.reduce((s,m)=>s+m.mins,0);
+  app.innerHTML = `
+    <div class="card">
+      <h2>How this works</h2>
+      <p>The quiz has 7 topics from your notes. For each topic:</p>
+      <ol>
+        <li><b>Learn</b>: read the summary card (2–3 min). Say the key points out loud.</li>
+        <li><b>Test</b>: answer the questions. Each answer comes with an explanation, so read it even when you get it right.</li>
+        <li><b>Recall</b>: the last question in each topic asks you to write the answer from memory. Writing it yourself is what makes it stick.</li>
+      </ol>
+      <p class="muted">Suggested plan: ~${totalMins} min of topics, then use the rest of the hour for the <b>Review pile</b> (every question you missed).</p>
+    </div>
+    <div class="card modlist">
+      ${MODULES.map((m,i)=>{ const d = state.done[m.id]; return `<button class="${d?'done':''}" onclick="learn(${i})"><span>${m.title}</span><span class="muted">${d?`✓ ${d.score}/${d.total}`:`~${m.mins} min`}</span></button>`; }).join("")}
+      <div class="row">
+        <button onclick="review()" ${state.missed.length?"":"disabled"}>Review pile (${state.missed.length})</button>
+        <button class="secondary" onclick="if(confirm('Reset all progress?')){state={done:{},missed:[]};save();home();}">Reset</button>
+      </div>
+    </div>`;
+  scrollTo(0,0);
+}
+
+function learn(i) {
+  const m = MODULES[i];
+  app.innerHTML = `
+    <div class="card learn">
+      <span class="tag">LEARN · ${m.title}</span>
+      ${m.learn}
+      <div class="row"><button onclick="quiz(${i})">I've read it. Test me →</button><button class="secondary" onclick="home()">Back</button></div>
+    </div>`;
+  scrollTo(0,0);
+}
+
+let run; // {list:[[mi,qi]], pos, score, total, label, onEnd}
+function quiz(i) {
+  const m = MODULES[i];
+  // keep recall last, shuffle the rest
+  const mc = m.qs.map((q,qi)=>[i,qi]).filter(([,qi])=>m.qs[qi].type!=="recall");
+  const rc = m.qs.map((q,qi)=>[i,qi]).filter(([,qi])=>m.qs[qi].type==="recall");
+  run = { list: shuffle(mc).concat(rc), pos: 0, score: 0, total: 0, label: m.title, modId: m.id, missed: [] };
+  showQ();
+}
+function review() {
+  run = { list: shuffle(state.missed.slice()), pos: 0, score: 0, total: 0, label: "Review pile", modId: null, missed: [] };
+  showQ();
+}
+
+function showQ() {
+  if (run.pos >= run.list.length) return finish();
+  const [mi, qi] = run.list[run.pos], q = MODULES[mi].qs[qi];
+  const pct = Math.round(run.pos / run.list.length * 100);
+  let body;
+  if (q.type === "recall") {
+    body = `<p><b>${q.q}</b></p>
+      <textarea id="recallBox" placeholder="Write your answer from memory..."></textarea>
+      <div class="row"><button onclick="revealRecall()">Show model answer</button></div>
+      <div id="recallOut"></div>`;
+  } else {
+    // shuffle options but track the right one
+    const order = shuffle(q.o.map((_,k)=>k));
+    body = `<p><b>${q.q}</b></p>` + order.map(k=>`<button class="opt" data-k="${k}" onclick="pick(this,${k})">${q.o[k]}</button>`).join("") + `<div id="out"></div>`;
+  }
+  app.innerHTML = `<div class="card">
+    <span class="tag">${run.label} · ${q.type==="recall"?"RECALL":"Question"} ${run.pos+1} of ${run.list.length}</span>
+    <div class="bar"><div style="width:${pct}%"></div></div>
+    ${body}
+  </div>`;
+  scrollTo(0,0);
+}
+
+function pick(btn, k) {
+  const [mi, qi] = run.list[run.pos], q = MODULES[mi].qs[qi];
+  document.querySelectorAll(".opt").forEach(b => { b.disabled = true; if (+b.dataset.k === q.a) b.classList.add("right"); });
+  const ok = k === q.a;
+  run.total++;
+  if (ok) run.score++; else { btn.classList.add("wrong"); run.missed.push([mi,qi]); }
+  document.getElementById("out").innerHTML = `<div class="why"><b>${ok?"✓ Correct.":"✗ Not quite."}</b> ${q.why}</div>
+    <div class="row"><button onclick="next()">Next →</button></div>`;
+}
+
+function revealRecall() {
+  const [mi, qi] = run.list[run.pos], q = MODULES[mi].qs[qi];
+  document.getElementById("recallOut").innerHTML = `<div class="why"><b>Model answer:</b> ${q.ans}</div>
+    <p class="muted">Compare honestly. Did you get most of it?</p>
+    <div class="row"><button onclick="selfMark(true)">Yes, I got most of it</button><button class="secondary" onclick="selfMark(false)">No, I need to review</button></div>`;
+}
+function selfMark(ok) {
+  run.total++;
+  if (ok) run.score++; else run.missed.push(run.list[run.pos]);
+  next();
+}
+function next() { run.pos++; showQ(); }
+
+function finish() {
+  const key = x => x.join(",");
+  if (run.modId) {
+    state.done[run.modId] = { score: run.score, total: run.total };
+    // replace this module's missed items with the new result
+    const mi = MODULES.findIndex(m=>m.id===run.modId);
+    state.missed = state.missed.filter(([m])=>m!==mi).concat(run.missed);
+  } else {
+    // review: keep only the ones missed again
+    state.missed = run.missed;
+  }
+  // dedupe
+  const seen = new Set(); state.missed = state.missed.filter(x=>!seen.has(key(x)) && seen.add(key(x)));
+  save();
+  const pct = run.total ? Math.round(run.score/run.total*100) : 0;
+  const msg = pct >= 85 ? "Strong. You know this topic." : pct >= 60 ? "Good. Re-read the Learn card once more for the ones you missed." : "Go back to the Learn card, read it slowly, and try again.";
+  app.innerHTML = `<div class="card">
+    <h2>${run.label}: ${run.score}/${run.total} (${pct}%)</h2>
+    <p>${msg}</p>
+    ${run.missed.length ? `<p class="muted">${run.missed.length} question(s) added to your Review pile.</p>` : ""}
+    <div class="row">
+      ${run.modId ? `<button onclick="learn(${MODULES.findIndex(m=>m.id===run.modId)})">Re-read Learn card</button>` : ""}
+      <button class="secondary" onclick="home()">Back to topics</button>
+    </div></div>`;
+  scrollTo(0,0);
+}
+
+function shuffle(a) { for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+home();
+</script>
+</body>
+</html>
